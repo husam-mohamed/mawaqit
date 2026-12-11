@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mawaqit · مواقيت — prayer times, qibla and the week ahead</title>
+    <meta name="description" content="Prayer times, qibla direction and the week ahead for 70 cities, computed in your browser from the sun's position. Ask the assistant in Arabic or English.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#times">Skip to the times</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">◔</span>
+        <span class="brand-text">Mawaqit<small>مواقيت</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#times">Times</a>
+        <a href="#qibla">Qibla</a>
+        <a href="#week">Week</a>
+        <a href="#assistant">Ask</a>
+      </nav>
+      <button id="language-button" class="ghost" type="button" aria-label="Switch language between English and Arabic">العربية</button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow"><span id="city-name">Cairo</span> · <span id="city-country">Egypt</span></p>
+          <h1 id="hero-heading"><span id="date-label">Friday 11 December</span></h1>
+          <p class="hijri"><span id="hijri-label">Rajab 1, 1448</span></p>
+          <p class="hero-lede" data-i18n="heroLede">Times for the sun's position over this city, worked out in your own browser. Change the city, the date or the method below.</p>
+        </div>
+        <div class="next-card" aria-live="polite">
+          <p class="next-label"><span data-i18n="next">Next</span> · <span id="next-label">Dhuhr</span></p>
+          <p class="next-time" id="next-time">11:48</p>
+          <p class="next-when" id="next-when"></p>
+          <p class="next-fast"><span data-i18n="fastLength">Fast length</span> <strong id="fast-length">11h 48m</strong></p>
+        </div>
+      </section>
+
+      <section id="times" class="panel" aria-labelledby="times-heading">
+        <div class="panel-head">
+          <h2 id="times-heading" data-i18n="timesHeading">Today's times</h2>
+          <p class="panel-note" data-i18n="timesNote">Fajr and Isha follow the twilight angle of the method you choose. Asr follows the shadow length of the school you choose.</p>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span data-i18n="city">City</span>
+            <select id="city-select"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="date">Date</span>
+            <input id="date-input" type="date" min="1900-01-01" max="2100-12-31">
+          </label>
+          <div class="field field-buttons">
+            <button id="today-button" class="ghost" type="button" data-i18n="today">Today</button>
+            <button id="locate-button" class="ghost" type="button" data-i18n="locate">Use my location</button>
+          </div>
+          <label class="field">
+            <span data-i18n="method">Method</span>
+            <select id="method-select"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="asrSchool">Asr</span>
+            <select id="asr-select">
+              <option value="standard" data-i18n="standard">Standard (Shafi'i, Maliki, Hanbali)</option>
+              <option value="hanafi" data-i18n="hanafi">Hanafi</option>
+            </select>
+          </label>
+        </div>
+        <p id="located-note" class="hint" hidden></p>
+        <p id="undefined-note" class="hint hint-warn" hidden></p>
+
+        <table class="times-table">
+          <caption class="visually-hidden">Prayer times for the selected city and date</caption>
+          <thead>
+            <tr><th scope="col" data-i18n="prayer">Prayer</th><th scope="col" data-i18n="time">Time</th></tr>
+          </thead>
+          <tbody id="times-body"></tbody>
+        </table>
+        <p id="estimate-note" class="hint"></p>
+      </section>
+
+      <section id="qibla" class="panel qibla-panel" aria-labelledby="qibla-heading">
+        <div class="panel-head">
+          <h2 id="qibla-heading"><span data-i18n="qibla">Qibla</span></h2>
+          <p class="panel-note" data-i18n="qiblaNote2">The great-circle bearing from this city to the Kaaba, and how far it is.</p>
+        </div>
+        <div class="qibla-body">
+          <svg class="qibla-dial" viewBox="0 0 120 120" role="img" aria-labelledby="qibla-dial-title">
+            <title id="qibla-dial-title">Compass showing the qibla direction</title>
+            <circle cx="60" cy="60" r="56" class="dial-face"></circle>
+            <circle cx="60" cy="60" r="44" class="dial-ring"></circle>
+            <text x="60" y="14" class="dial-letter" text-anchor="middle">N</text>
+            <text x="60" y="114" class="dial-letter" text-anchor="middle">S</text>
+            <text x="8" y="64" class="dial-letter" text-anchor="middle">W</text>
+            <text x="112" y="64" class="dial-letter" text-anchor="middle">E</text>
+            <g id="qibla-needle" transform="rotate(136 60 60)">
+              <line x1="60" y1="60" x2="60" y2="22" class="needle"></line>
+              <circle cx="60" cy="22" r="4.5" class="needle-head"></circle>
+            </g>
+            <circle cx="60" cy="60" r="3.5" class="needle-hub"></circle>
+          </svg>
+          <div class="qibla-readout">
+            <p class="qibla-degrees" id="qibla-degrees">136°</p>
+            <p class="qibla-note" id="qibla-note">from true north</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="week" class="panel" aria-labelledby="week-heading">
+        <div class="panel-head">
+          <h2 id="week-heading" data-i18n="week">The week ahead</h2>
+          <p class="panel-note" data-i18n="weekNote">Seven days from the date above, so a trip or a visit can be planned before it starts.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="week-table">
+            <caption class="visually-hidden">Prayer times for the next seven days</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="day">Day</th>
+                <th scope="col" data-i18n="fajr">Fajr</th>
+                <th scope="col" data-i18n="dhuhr">Dhuhr</th>
+                <th scope="col" data-i18n="asr">Asr</th>
+                <th scope="col" data-i18n="maghrib">Maghrib</th>
+                <th scope="col" data-i18n="isha">Isha</th>
+              </tr>
+            </thead>
+            <tbody id="week-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Mawaqit · اسأل مواقيت</h2>
+        <p data-i18n="assistantLead">Ask in Arabic or English for times in another city, a date you choose, the qibla from where you are, or a whole trip day by day. The assistant reads this page's own numbers and can change the city and date shown here.</p>
+        <p class="assistant-note" data-i18n="assistantNote">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. Nothing is sent until you save a provider. The times themselves are computed in this browser and need no key.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>How these times are made.</strong> Declination, equation of time and hour angles are computed in the page with the standard solar equations. No server, no API, no key. Validated against the Aladhan API to the minute for Cairo, Makkah and London on the dates in the README.</p>
+      <p><strong>What this site does not do.</strong> It gives no religious rulings: not on combining or shortening prayers, not on travel concessions, not on moon sighting. Ask a scholar or your mosque for those. Local authorities may add a small safety margin (temkin) to their published timetable.</p>
+      <p><strong>Open agentic website.</strong> The agent network is described in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="mawaqit.network.json">mawaqit.network.json</a>, and other agent websites can call it. Built to the Worldwide Agentic Web MVP Profile 0.3.</p>
+    </footer>
+  </body>
+</html>

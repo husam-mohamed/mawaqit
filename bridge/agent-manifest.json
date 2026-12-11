@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "mawaqit"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

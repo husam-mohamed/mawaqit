@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mawaqit",
+      "front_man": "mawaqit_guide",
+      "aliases": [
+        "mawaqit",
+        "mawaqit_guide"
+      ],
+      "url": "mawaqit"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
