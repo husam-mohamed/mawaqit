@@ -9,10 +9,23 @@ so a mistake has a day to fix.
 
 ---
 
-## 1. Put the site online (15 minutes, free, no card)
+## 1. The site is already online
 
-The site is a folder of static files. GitHub Pages serves it with HTTPS and the CORS
-headers the specification requires.
+It is live at **https://mawaqit-husam.surge.sh/** (published 11 December 2026, account on
+your Gmail, free plan, no card). Checked from the public URL: the page, `agent-manifest.json`,
+`mawaqit.network.json` and `links.json` all answer 200, and every response carries
+`Access-Control-Allow-Origin: *`, which the specification requires for other agent sites.
+
+One gap on that host: it does not serve folders whose name starts with a dot, so
+`.well-known/nsdeploy.json` answers 404. Those files are optional discovery metadata in
+the profile, not a conformance requirement, so the entry stands. GitHub Pages serves them,
+which is one reason to move the site there when you have a minute.
+
+**So: you can submit the live URL as it is today.** The GitHub Pages steps below are
+optional. Do them when you want a public repository in your own name, and a host that
+serves the `.well-known/` folder too.
+
+### Optional: move it to GitHub Pages (15 minutes, free, no card)
 
 1. Sign in to GitHub, or create a free account at <https://github.com/signup>. No card.
 2. **New repository.** Name it `mawaqit`, choose **Public**, do not add a README. Create.
