@@ -1,16 +1,17 @@
 # Arbiter Hacks V1 — entry pack
 
 Track: **General** ("Build anything. Any language, any stack, any idea.")
-Project: **Mawaqit · مواقيت** — https://mawaqit-husam.surge.sh/
+Project: **Mawaqit · مواقيت**
+Live site: https://husam-mohamed.github.io/mawaqit/
+Repository: https://github.com/husam-mohamed/mawaqit
 Deadline: **Monday 21 December 2026, 07:00 Cairo time** (20 December, 9:00pm PST).
 Judging: Technical execution 35, Innovation and originality 25, Completeness and polish 25,
 Presentation and demo clarity 15. Scored by a panel; no public vote.
 
 ## What the entry needs
 
-1. A public code repository. **This is the one piece still missing** — the code is written,
-   committed and live, but it is not on a public host yet. Missing the repo makes the
-   submission ineligible, so this comes before the video.
+1. A public code repository: https://github.com/husam-mohamed/mawaqit — done, public,
+   MIT for the site's own code.
 2. A demo video, 2 to 3 minutes, on YouTube or Vimeo, showing the project working.
 3. A written description: what it does, how it was built, what comes next. Draft below.
 

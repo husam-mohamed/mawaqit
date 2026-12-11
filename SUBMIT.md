@@ -9,51 +9,30 @@ so a mistake has a day to fix.
 
 ---
 
-## 1. The site is already online
+## 1. The site is online, in both places
 
-It is live at **https://mawaqit-husam.surge.sh/** (published 11 December 2026, account on
-your Gmail, free plan, no card). Checked from the public URL: the page, `agent-manifest.json`,
-`mawaqit.network.json` and `links.json` all answer 200, and every response carries
-`Access-Control-Allow-Origin: *`, which the specification requires for other agent sites.
+- **Site:** https://husam-mohamed.github.io/mawaqit/
+- **Repository:** https://github.com/husam-mohamed/mawaqit
+- Mirror: https://mawaqit-husam.surge.sh/
 
-One gap on that host: it does not serve folders whose name starts with a dot, so
-`.well-known/nsdeploy.json` answers 404. Those files are optional discovery metadata in
-the profile, not a conformance requirement, so the entry stands. GitHub Pages serves them,
-which is one reason to move the site there when you have a minute.
+Checked from outside, with an `Origin` header so the browser rules apply: the page,
+`agent-manifest.json`, `mawaqit.network.json`, `links.json`, `runtime/index.js` and
+`.well-known/nsdeploy.json` all answer 200 on the GitHub address, and every response
+carries `Access-Control-Allow-Origin: *`.
 
-**So: you can submit the live URL as it is today.** The GitHub Pages steps below are
-optional. Do them when you want a public repository in your own name, and a host that
-serves the `.well-known/` folder too.
+The GitHub account is `husam-mohamed` on h95142714@gmail.com. The password is in the
+vault, not in this file; if you want to sign in yourself, use "forgot password" on GitHub
+and set your own. An SSH deploy key is on the account, so a push from this workspace needs
+no password.
 
-### Optional: move it to GitHub Pages (15 minutes, free, no card)
+### How the two hosts are set up, if you ever need to redo it
 
-1. Sign in to GitHub, or create a free account at <https://github.com/signup>. No card.
-2. **New repository.** Name it `mawaqit`, choose **Public**, do not add a README. Create.
-3. On the empty repository page choose **uploading an existing file**. Unzip
-   `mawaqit-site.zip` and drag **the contents** of the folder (not the folder itself) into
-   the page. Commit.
-   - The upload must include `.nojekyll` and `.well-known/`. If your file browser hides
-     dotfiles, use GitHub Desktop or the command line instead:
-     ```sh
-     cd mawaqit && git init && git add -A && git commit -m "Mawaqit" \
-       && git branch -M main \
-       && git remote add origin https://github.com/<your-name>/mawaqit.git \
-       && git push -u origin main
-     ```
-4. **Settings → Pages → Source: Deploy from a branch → Branch: main, folder: / (root) →
-   Save.** Wait about a minute.
-5. Your site is at `https://<your-name>.github.io/mawaqit/`.
-
-**Check it before you go on.** Open these three in the browser:
-
-- `https://<your-name>.github.io/mawaqit/` — the page, with times, qibla and the week.
-- `https://<your-name>.github.io/mawaqit/agent-manifest.json` — the JSON, not a 404.
-- `https://<your-name>.github.io/mawaqit/.well-known/nsdeploy.json` — if this 404s, the
-  `.nojekyll` file did not upload; add it at the repository root and push again.
-
-*Alternative host:* Netlify Drop (<https://app.netlify.com/drop>) also works: drag the
-folder, keep the site name, and use that URL. GitHub Pages is better here because the
-code is public, which the challenge asks for.
+GitHub Pages publishes the `main` branch root of `husam-mohamed/mawaqit`. Keep the empty
+`.nojekyll` file: without it, Pages skips the `.well-known/` folder. The surge mirror is
+published from this folder with `surge ./ mawaqit-husam.surge.sh`, and the `CORS` file is
+what makes that host send the header (it is deliberately not committed to the repository,
+because GitHub Pages sends the header itself and a stale `CNAME` file would hijack the
+Pages address).
 
 ## 2. Record the video (30 minutes)
 

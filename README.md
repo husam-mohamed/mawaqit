@@ -3,10 +3,12 @@
 An open agentic website for prayer times, the qibla and the week ahead, for 70 cities,
 built to the [Worldwide Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md).
 
-**Live at <https://mawaqit-husam.surge.sh/>** (surge.sh, free plan, HTTPS, every response
-carries `Access-Control-Allow-Origin: *`). That host does not serve dot-directories, so
-`.well-known/` answers 404 there; the files are in this repository and a host that serves
-them, such as GitHub Pages with the `.nojekyll` file included, exposes them.
+**Live at <https://husam-mohamed.github.io/mawaqit/>** — GitHub Pages, HTTPS, and every
+public file answers with `Access-Control-Allow-Origin: *`, including the `.well-known/`
+discovery files (the empty `.nojekyll` file is what keeps Pages from skipping them).
+Source: <https://github.com/husam-mohamed/mawaqit>. A mirror runs at
+<https://mawaqit-husam.surge.sh/>; that host does not serve dot-directories, so
+`.well-known/` answers 404 there.
 
 Entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/)
 (Cognizant, with the Cognizant AI Lab, MIT Media Lab's NANDA, Mozilla, AWS, UT Austin
