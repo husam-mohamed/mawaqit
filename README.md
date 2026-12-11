@@ -33,7 +33,7 @@ functions.
 | `mawaqit.network.json` | The resolved, data-only network the browser loads |
 | `links.json` | The peer-link map (empty: this site calls no other site) |
 | `agent-mcp.json`, `.well-known/nsdeploy.json`, `.well-known/nsdeploy-agent.json` | Discovery metadata, written by the build |
-| `bridge/` | The page other agent websites load to run this network. It shares no actions |
+| `bridge/` | The page other agent websites load to run this network, and the four stateless reads it shares with every origin |
 | `runtime/` | nsdeploy's browser runtime (Apache 2.0), copied unchanged from the challenge's `agentify-website` skill |
 | `site-actions.js` | The page's operations, registered as `website_*` tools |
 | `site.js` | Mounts the assistant in the page |
@@ -65,6 +65,23 @@ the assistant and the page can never disagree.
 There is no irreversible action: every change is a city, a date or a method, and the
 visitor can undo each one on the page. That is why the site registers no confirmation
 dialog.
+
+### Call it from another agent site
+
+`check_partner.mjs` reports every public artifact reachable with CORS, and the bridge
+shares four reads with `"*"`: `list_cities`, `prayer_times`, `prayer_times_range` and
+`qibla`. They return only what the public page shows, so any origin may ask. The page's
+own state and the two writes stay local, because a partner's visitor has no page here to
+change.
+
+A site that calls Mawaqit adds:
+
+- `allowed_peers: ["https://<mawaqit-origin>"]` in its manifest;
+- `"https://<mawaqit-origin>/mawaqit"` to the calling agent's `tools`;
+- that same URL to its `link_labels`, with a name to show on the consent card.
+
+The partner's agent then asks in plain language and gets the times back, computed in its
+own visitor's browser.
 
 ## How the times are computed
 

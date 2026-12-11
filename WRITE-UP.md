@@ -49,7 +49,10 @@ AI key still gets every time on the page, because nothing about the times needs 
 artifacts, BYOK with the key held only in the visitor's browser, and a runtime that loads
 the network from the site base. Two agents, seven site actions, no irreversible action and
 therefore no confirmation dialog: every change is a city, a date or a method the visitor
-can undo on the page. Eleven tests run without a network, including a round trip in which
+can undo on the page. The action bridge shares the four stateless reads (cities, times, a
+run of days, qibla) with every origin, so another agent website can call this network and
+its own visitor gets the same public times in their own browser; the two writes stay on
+the page. Eleven tests run without a network, including a round trip in which
 a scripted model calls `website_prayer_times` and gets the real time back.
 
 **What it is not.** No mosque timetables, no adhan audio, no notifications, no accounts,
