@@ -28,7 +28,7 @@ position, computed in `prayer.js` with the standard declination, equation-of-tim
 hour-angle equations, and the browser's own time-zone database, so Cairo moves between
 UTC+2 and UTC+3 without a table anyone has to maintain. The agent can only report what a
 tool returned. I validated the implementation against the Aladhan API for five
-city/date pairs across four methods: Cairo, Makkah, London and Jakarta match to the
+city/date pairs across three methods: Cairo, Makkah, London and Jakarta match to the
 minute. Where the sun never reaches the twilight angle, the site returns nothing and says
 why, rather than guessing a time someone might pray by.
 

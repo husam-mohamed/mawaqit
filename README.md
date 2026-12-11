@@ -93,7 +93,7 @@ UTC+2 in December and UTC+3 in June, and the tests check both).
 
 **Validation.** The tests compare this implementation with the Aladhan API
 (`api.aladhan.com`, fetched on 11 December 2026, `school=0`) for five city/date pairs
-across four methods. Cairo (Egyptian), Cairo in June, Makkah (Umm al-Qura), London (MWL)
+across three methods. Cairo (Egyptian), Cairo in June, Makkah (Umm al-Qura), London (MWL)
 and Jakarta (MWL) all match **to the minute**. Istanbul differs from Diyanet's published
 timetable by a few minutes because Diyanet adds a temkin safety margin, which is a
 convention, not an astronomical quantity; the site says so on the page.

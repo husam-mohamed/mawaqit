@@ -41,7 +41,8 @@ const minutes = (text) => {
 
 /**
  * Times computed by this site against the same times from the Aladhan API
- * (api.aladhan.com, fetched on 11 December 2026 with school=0), one pair per method.
+ * (api.aladhan.com, fetched on 11 December 2026 with school=0): five pairs across
+ * three methods (Egyptian, Umm al-Qura, Muslim World League).
  * The values are fixed here so the test needs no network.
  */
 const REFERENCE = [
