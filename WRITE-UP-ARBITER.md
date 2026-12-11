@@ -19,6 +19,11 @@ Solo entries are allowed (teams are 1 to 4), one submission per team, one track 
 
 ## Written description (paste this)
 
+I built this as a first-year law student at Al-Azhar University in Cairo, and I built it
+with an AI assistant doing the heavy lifting on the code: the design decisions, the choice
+of equations, the checks against a reference implementation and every correction along the
+way were made in that conversation, and I can walk through any part of it.
+
 Mawaqit (مواقيت) is a working website that gives the five daily prayers, sunrise, Imsak,
 Islamic midnight and the fasting length for 70 cities in 25 countries, the qibla bearing
 and distance, and the week ahead — and it does all of it in the visitor's browser, with no
@@ -67,6 +72,14 @@ function and gets the real time back.
 Arabic-first part: the same shape — a page whose numbers are computed in the browser, with
 an assistant that can only report what the page computed — fits every daily utility that
 people currently get from an app that wants their account.
+
+## Before you submit: be straight about the AI
+
+Arbiter's rules do not ban AI help, and your description above says plainly that an AI
+assistant wrote most of the code. Keep that sentence. Watch the video back and make sure
+you can explain, in your own words, why the equation of time changes Dhuhr and why a null
+Fajr is better than a guessed one: a judge may ask, and "I don't know, the AI did it"
+would cost you the technical marks you have already earned.
 
 ## Video, 2 to 3 minutes
 
