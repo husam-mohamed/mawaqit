@@ -33,6 +33,7 @@ const TEXT = {
     estimate: "Hijri date is the arithmetic estimate; moon sighting can differ by a day.",
     skip: "Skip to the times", navTimes: "Times", navQibla: "Qibla", navWeek: "Week", navAsk: "Ask", languageLabel: "Switch language between English and Arabic", languageButton: "العربية",
     compassTitle: "Compass showing the qibla direction", north: "N", south: "S", east: "E", west: "W", timesCaption: "Prayer times for the selected city and date", weekCaption: "Prayer times for the next seven days",
+    assistantNeedsKey: "Assistant needs your AI provider key. Add it in AI model settings below.", assistantConnected: "Assistant connected to this page.", assistantUnavailable: "The assistant could not load. You can still use the page directly.",
     assistantHeading: "Ask Mawaqit · اسأل مواقيت", assistantLead: "Ask in Arabic or English for times in another city, a date you choose, the qibla from where you are, or a whole trip day by day. The assistant reads this page's own numbers and can change the city and date shown here.", assistantLoading: "Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.",
     footerHow: "How these times are made.", footerHowText: "Declination, equation of time and hour angles are computed in the page with the standard solar equations. No server, no API, no key. Validated against the Aladhan API to the minute for Cairo, Makkah and London on the dates in the README.",
     footerScope: "What this site does not do.", footerScopeText: "It gives no religious rulings: not on combining or shortening prayers, not on travel concessions, not on moon sighting. Ask a scholar or your mosque for those. Local authorities may add a small safety margin (temkin) to their published timetable.",
@@ -60,6 +61,7 @@ const TEXT = {
     estimate: "التاريخ الهجري حسابي تقريبي، وقد يختلف يومًا عن رؤية الهلال.",
     skip: "انتقل إلى المواقيت", navTimes: "المواقيت", navQibla: "القبلة", navWeek: "الأسبوع", navAsk: "اسأل", languageLabel: "التبديل بين العربية والإنجليزية", languageButton: "English",
     compassTitle: "بوصلة توضح اتجاه القبلة", north: "ش", south: "ج", east: "ق", west: "غ", timesCaption: "مواقيت الصلاة للمدينة والتاريخ المحددين", weekCaption: "مواقيت الصلاة للأيام السبعة القادمة",
+    assistantNeedsKey: "يحتاج المساعد إلى مفتاح من مزود الذكاء الاصطناعي. أضِفه من إعدادات النموذج أدناه.", assistantConnected: "اتصل المساعد بهذه الصفحة.", assistantUnavailable: "تعذّر تحميل المساعد. يمكنك استخدام الصفحة مباشرةً.",
     assistantHeading: "اسأل مواقيت", assistantLead: "اسأل بالعربي أو بالإنجليزية عن وقت أي صلاة في مدينة أخرى، أو في تاريخ تختاره، أو عن اتجاه القبلة، أو عن رحلة كاملة يومًا بيوم. يقرأ المساعد أرقام الصفحة ويمكنه تغيير المدينة والتاريخ المعروضين.", assistantLoading: "جارٍ الاتصال بالمساعد… إذا استمرت هذه الرسالة، تعذّر تحميل المساعد. يمكنك استخدام الصفحة مباشرةً.",
     footerHow: "كيف تُحسب هذه المواقيت؟", footerHowText: "تُحسب زاوية ميل الشمس ومعادلة الزمن وزوايا الساعة في الصفحة باستخدام المعادلات الشمسية المعتمدة. لا خادم ولا واجهة برمجية ولا مفتاح. وقد جرت مطابقة النتائج مع واجهة البرمجة في موقع الأذان، بدقة تصل إلى الدقيقة، للقاهرة ومكة ولندن في التواريخ المذكورة في ملف التوثيق.",
     footerScope: "ما الذي لا تقدمه هذه الصفحة؟", footerScopeText: "لا تصدر الصفحة أحكامًا شرعية بشأن الجمع أو القصر أو رخص السفر أو رؤية الهلال. اسأل عالمًا أو مسجدك في هذه المسائل. وقد تضيف الجهات المحلية هامشًا احتياطيًا صغيرًا إلى جدول المواقيت المنشور لديها.",
@@ -308,7 +310,7 @@ class MawaqitPage {
       if (!day.ok) {
         return day;
       }
-      rows.push({ date, weekday: weekdayLabel(date, this.state.language), times: day.times, hijri: day.hijri.label });
+      rows.push({ date, weekday: weekdayLabel(date, this.state.language), times: day.times, times12: day.times12, hijri: day.hijri.label });
     }
     return { ok: true, city: { id: city.id, name: city.name, timezone: city.tz }, from: start, days: count, rows };
   }
@@ -614,11 +616,12 @@ function render() {
         const tr = document.createElement("tr");
         const day = document.createElement("th");
         day.scope = "row";
-        day.textContent = language === "ar" ? row.weekday.replace(/\d+/g, (n) => new Intl.NumberFormat("ar-EG", {useGrouping:false}).format(Number(n))) : row.weekday;
+        day.textContent = row.weekday;
         tr.append(day);
         for (const key of ["fajr", "dhuhr", "asr", "maghrib", "isha"]) {
           const cell = document.createElement("td");
-          cell.textContent = language === "ar" ? (row.times[key] || "—").replace(/\d+/g, (n) => new Intl.NumberFormat("ar-EG", {useGrouping:false}).format(Number(n))) : (row.times[key] || "—");
+          const time = language === "ar" ? (row.times[key] || "—") : (row.times12?.[key] || "—");
+          cell.textContent = time;
           tr.append(cell);
         }
         week.append(tr);
