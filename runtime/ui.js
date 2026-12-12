@@ -33,6 +33,27 @@ import { isPublisherFundedRouter } from "./engine.js";
 import { trustedHtml } from "./trusted-types.js";
 
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
+
+function localize(text, root) {
+  if (!root || root.closest("[lang=\"ar\"]") === null) return text;
+  const ar = {
+    "Saved setup": "الإعدادات المحفوظة",
+    "Don't have an API key?": "ليس لديك مفتاح API؟",
+    "An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.": "مفتاح API رمز خاص من مزود الذكاء الاصطناعي، يسمح لهذه الصفحة باستخدامه نيابةً عنك، وليس كلمة مرورك.",
+    "What is an API key and how do I get one?": "ما مفتاح API وكيف أحصل عليه؟",
+    "Choose a provider below and create a key. Its recommended settings will be filled in for you.": "اختر مزودًا أدناه وأنشئ مفتاحًا. ستُملأ الإعدادات الموصى بها تلقائيًا.",
+    "Free tiers have usage limits and may vary by region. Other providers may require billing.": "للباقات المجانية حدود استخدام وقد تختلف حسب المنطقة. قد تتطلب المزودات الأخرى دفع رسوم.",
+    "API key": "مفتاح API", "Paste your API key": "الصق مفتاح API", "Save and start": "احفظ وابدأ",
+    "or": "أو", "Connect with Otari": "الربط مع Otari", "Connect with OpenRouter": "الربط مع OpenRouter",
+    "Advanced settings (optional)": "إعدادات متقدمة (اختياري)", "Model (optional)": "النموذج (اختياري)", "Type a request…": "اكتب طلبًا…",
+    "Send": "إرسال", "New chat": "محادثة جديدة", "Agents working for you": "وكلاء يعملون لأجلك",
+    "your concierge": "مساعدك", "API key required": "مفتاح API مطلوب",
+    "Assistant needs your AI provider key. Add it in AI model settings below.": "يحتاج المساعد إلى مفتاح مزود الذكاء الاصطناعي. أضفه في إعدادات النموذج أدناه.",
+    "The Hijri date is an arithmetic estimate; moon sighting can differ by a day.": "التاريخ الهجري حسابي تقريبي، وقد يختلف يومًا عن رؤية الهلال."
+  };
+  return ar[text] || text;
+}
+
 export const API_KEY_HELP_URL = "https://ai.google.dev/gemini-api/docs/api-key";
 export const API_KEY_PROVIDERS = [
   // First, because sites built with the agentify-website skill use hosted Otari by default.
@@ -367,16 +388,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const settingsBodyHtml = `
     <div class="ns-settings-body">
       <div class="ns-in-use" id="ns-in-use"></div>
-      <label>Saved setup <select id="ns-profile"></select></label>
+      <label>${localize("Saved setup", root)} <select id="ns-profile"></select></label>
       <div class="ns-key-help"${needsByok ? "" : " hidden"}>
-        <strong>Don't have an API key?</strong>
-        <p>An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.</p>
-        <a href="${API_KEY_HELP_URL}" target="_blank" rel="noopener noreferrer">What is an API key and how do I get one? <span aria-hidden="true">↗</span></a>
-        <p>Choose a provider below and create a key. Its recommended settings will be filled in for you.</p>
+        <strong>${localize("Don't have an API key?", root)}</strong>
+        <p>${localize("An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.", root)}</p>
+        <a href="${API_KEY_HELP_URL}" target="_blank" rel="noopener noreferrer">${localize("What is an API key and how do I get one?", root)} <span aria-hidden="true">↗</span></a>
+        <p>${localize("Choose a provider below and create a key. Its recommended settings will be filled in for you.", root)}</p>
         <div class="ns-key-providers">${providerLinksHtml}</div>
-        <div class="ns-hint">Free tiers have usage limits and may vary by region. Other providers may require billing.</div>
+        <div class="ns-hint">${localize("Free tiers have usage limits and may vary by region. Other providers may require billing.", root)}</div>
       </div>
-      <label><span>API key <span aria-hidden="true">*</span></span><input id="ns-key" type="password" autocomplete="off" placeholder="Paste your API key" required aria-required="true"></label>
+      <label><span>${localize("API key", root)} <span aria-hidden="true">*</span></span><input id="ns-key" type="password" autocomplete="off" placeholder="${localize("Paste your API key", root)}" required aria-required="true"></label>
       <div class="ns-openrouter-key" hidden>
         <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">Manage this key on OpenRouter <span aria-hidden="true">↗</span></a>
         <div class="ns-hint">See what it spends, set a spending limit, or revoke it.</div>
@@ -386,16 +407,16 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <div class="ns-hint">See what it spends, or revoke it.</div>
       </div>
       <div class="ns-start-actions">
-        <button id="ns-apply">Save and start</button>
-        ${canConnectOtari ? `<span class="ns-or">or</span>
-        <button id="ns-connect-otari" type="button">Connect with Otari</button>` : ""}
-        ${canConnect ? `<span class="ns-or">or</span>
-        <button id="ns-connect-openrouter" type="button">Connect with OpenRouter</button>` : ""}
+        <button id="ns-apply">${localize("Save and start", root)}</button>
+        ${canConnectOtari ? `<span class="ns-or">${localize("or", root)}</span>
+        <button id="ns-connect-otari" type="button">${localize("Connect with Otari", root)}</button>` : ""}
+        ${canConnect ? `<span class="ns-or">${localize("or", root)}</span>
+        <button id="ns-connect-openrouter" type="button">${localize("Connect with OpenRouter", root)}</button>` : ""}
       </div>
       ${canConnectOtari ? `<div class="ns-hint">Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.</div>` : ""}
       ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.</div>` : ""}
       <details class="ns-settings-advanced">
-        <summary>Advanced settings (optional)</summary>
+        <summary>${localize("Advanced settings (optional)", root)}</summary>
         <div class="ns-settings-advanced-body">
           <label>Setup name (optional) <input id="ns-profile-name" placeholder="Local model, Google AI Studio, Groq"></label>
           <label><span id="ns-model-label">Model (optional)</span> <input id="ns-model" list="ns-model-options" placeholder="Uses this site's model"></label>
@@ -424,7 +445,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       ${engine.mockLLM
         ? `<div class="ns-llmbadge mock" title="The default router is a deterministic mock — it ignores the model name. Add a real key + router in ⚙ settings.">⚠ MOCK LLM — no real model</div>`
         : needsByok
-          ? `<div class="ns-llmbadge error" title="${escapeHtml(setupMessage)}">API key required</div>`
+          ? `<div class="ns-llmbadge error" title="${escapeHtml(setupMessage)}">${localize("API key required", root)}</div>`
         : `<div class="ns-llmbadge pending" title="Configured router: ${escapeHtml(engine.top?.llm?.baseUrl || "")}. It will be verified by the first response.">LLM configured — awaiting verification</div>`}
       <div class="ns-breadcrumb" id="ns-breadcrumb">${escapeHtml(location.host)}</div>
       <button class="ns-devtoggle" id="ns-devtoggle" title="Show the technical execution trace">⚙ Developer</button>
@@ -436,14 +457,14 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <input id="ns-input" class="ns-input" placeholder="Type a request…" />
-        <button id="ns-send" class="ns-send">Send</button>
-        <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
+        <input id="ns-input" class="ns-input" placeholder="${localize("Type a request…", root)}" />
+        <button id="ns-send" class="ns-send">${localize("Send", root)}</button>
+        <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">${localize("New chat", root)}</button>
       </div>
     </div>`;
   const agentsHtml = `
     <aside class="ns-agents">
-      <h3>Agents working for you</h3>
+      <h3>${localize("Agents working for you", root)}</h3>
       <div class="ns-status" id="ns-status" hidden><span class="ns-spin"></span><span id="ns-status-text">Ready when you are.</span></div>
       <div id="ns-anodes"></div>
     </aside>`;
@@ -1861,4 +1882,4 @@ function updateRow(rows, ev) {
 
 function escapeHtml(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
+    }
