@@ -12,7 +12,7 @@
     <script type="module" src="site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#times">Skip to the times</a>
+      <a class="skip" href="#times" data-i18n="skip">Skip to the times</a>
 
     <header class="site-header">
       <a class="brand" href="#top">
@@ -20,12 +20,12 @@
         <span class="brand-text">Mawaqit<small>مواقيت</small></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#times">Times</a>
-        <a href="#qibla">Qibla</a>
-        <a href="#week">Week</a>
-        <a href="#assistant">Ask</a>
+        <a href="#times" data-i18n="navTimes">Times</a>
+        <a href="#qibla" data-i18n="navQibla">Qibla</a>
+        <a href="#week" data-i18n="navWeek">Week</a>
+        <a href="#assistant" data-i18n="navAsk">Ask</a>
       </nav>
-      <button id="language-button" class="ghost" type="button" aria-label="Switch language between English and Arabic">العربية</button>
+      <button id="language-button" class="ghost" type="button" aria-label="Switch language between English and Arabic" data-i18n="languageButton">العربية</button>
     </header>
 
     <main id="top">
@@ -79,13 +79,13 @@
         <p id="undefined-note" class="hint hint-warn" hidden></p>
 
         <table class="times-table">
-          <caption class="visually-hidden">Prayer times for the selected city and date</caption>
+          <caption class="visually-hidden" data-i18n="timesCaption">Prayer times for the selected city and date</caption>
           <thead>
             <tr><th scope="col" data-i18n="prayer">Prayer</th><th scope="col" data-i18n="time">Time</th></tr>
           </thead>
           <tbody id="times-body"></tbody>
         </table>
-        <p id="estimate-note" class="hint"></p>
+        <p id="estimate-note" class="hint" data-i18n="estimate">Hijri date is the arithmetic estimate; moon sighting can differ by a day.</p>
       </section>
 
       <section id="qibla" class="panel qibla-panel" aria-labelledby="qibla-heading">
@@ -95,13 +95,13 @@
         </div>
         <div class="qibla-body">
           <svg class="qibla-dial" viewBox="0 0 120 120" role="img" aria-labelledby="qibla-dial-title">
-            <title id="qibla-dial-title">Compass showing the qibla direction</title>
+            <title id="qibla-dial-title" data-i18n="compassTitle">Compass showing the qibla direction</title>
             <circle cx="60" cy="60" r="56" class="dial-face"></circle>
             <circle cx="60" cy="60" r="44" class="dial-ring"></circle>
-            <text x="60" y="14" class="dial-letter" text-anchor="middle">N</text>
-            <text x="60" y="114" class="dial-letter" text-anchor="middle">S</text>
-            <text x="8" y="64" class="dial-letter" text-anchor="middle">W</text>
-            <text x="112" y="64" class="dial-letter" text-anchor="middle">E</text>
+            <text x="60" y="14" class="dial-letter" text-anchor="middle" data-i18n="north">N</text>
+            <text x="60" y="114" class="dial-letter" text-anchor="middle" data-i18n="south">S</text>
+            <text x="8" y="64" class="dial-letter" text-anchor="middle" data-i18n="west">W</text>
+            <text x="112" y="64" class="dial-letter" text-anchor="middle" data-i18n="east">E</text>
             <g id="qibla-needle" transform="rotate(136 60 60)">
               <line x1="60" y1="60" x2="60" y2="22" class="needle"></line>
               <circle cx="60" cy="22" r="4.5" class="needle-head"></circle>
@@ -122,7 +122,7 @@
         </div>
         <div class="table-scroll">
           <table class="week-table">
-            <caption class="visually-hidden">Prayer times for the next seven days</caption>
+            <caption class="visually-hidden" data-i18n="weekCaption">Prayer times for the next seven days</caption>
             <thead>
               <tr>
                 <th scope="col" data-i18n="day">Day</th>
@@ -139,10 +139,10 @@
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Mawaqit · اسأل مواقيت</h2>
+        <h2 id="assistant-heading" data-i18n="assistantHeading">Ask Mawaqit · اسأل مواقيت</h2>
         <p data-i18n="assistantLead">Ask in Arabic or English for times in another city, a date you choose, the qibla from where you are, or a whole trip day by day. The assistant reads this page's own numbers and can change the city and date shown here.</p>
         <p class="assistant-note" data-i18n="assistantNote">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. Nothing is sent until you save a provider. The times themselves are computed in this browser and need no key.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <p id="assistant-status" role="status" data-i18n="assistantLoading">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -155,9 +155,9 @@
     </main>
 
     <footer class="site-footer">
-      <p><strong>How these times are made.</strong> Declination, equation of time and hour angles are computed in the page with the standard solar equations. No server, no API, no key. Validated against the Aladhan API to the minute for Cairo, Makkah and London on the dates in the README.</p>
-      <p><strong>What this site does not do.</strong> It gives no religious rulings: not on combining or shortening prayers, not on travel concessions, not on moon sighting. Ask a scholar or your mosque for those. Local authorities may add a small safety margin (temkin) to their published timetable.</p>
-      <p><strong>Open agentic website.</strong> The agent network is described in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="mawaqit.network.json">mawaqit.network.json</a>, and other agent websites can call it. Built to the Worldwide Agentic Web MVP Profile 0.3.</p>
+      <p><strong data-i18n="footerHow">How these times are made.</strong> <span data-i18n="footerHowText">Declination, equation of time and hour angles are computed in the page with the standard solar equations. No server, no API, no key. Validated against the Aladhan API to the minute for Cairo, Makkah and London on the dates in the README.</span></p>
+      <p><strong data-i18n="footerScope">What this site does not do.</strong> <span data-i18n="footerScopeText">It gives no religious rulings: not on combining or shortening prayers, not on travel concessions, not on moon sighting. Ask a scholar or your mosque for those. Local authorities may add a small safety margin (temkin) to their published timetable.</span></p>
+      <p><strong data-i18n="footerAgent">Open agentic website.</strong> <span data-i18n="footerAgentText">The agent network is described in the agent-manifest.json and mawaqit.network.json files and other agent websites can call it. Built to the Worldwide Agentic Web MVP Profile 0.3.</span></p>
     </footer>
   </body>
 </html>
