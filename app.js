@@ -31,6 +31,12 @@ const TEXT = {
     standard: "Standard (Shafi'i, Maliki, Hanbali)", hanafi: "Hanafi",
     today: "Today", locate: "Use my location", located: "Nearest city to you",
     estimate: "Hijri date is the arithmetic estimate; moon sighting can differ by a day.",
+    skip: "Skip to the times", navTimes: "Times", navQibla: "Qibla", navWeek: "Week", navAsk: "Ask", languageLabel: "Switch language between English and Arabic", languageButton: "العربية",
+    compassTitle: "Compass showing the qibla direction", north: "N", south: "S", east: "E", west: "W", timesCaption: "Prayer times for the selected city and date", weekCaption: "Prayer times for the next seven days",
+    assistantHeading: "Ask Mawaqit · اسأل مواقيت", assistantLead: "Ask in Arabic or English for times in another city, a date you choose, the qibla from where you are, or a whole trip day by day. The assistant reads this page's own numbers and can change the city and date shown here.", assistantLoading: "Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.",
+    footerHow: "How these times are made.", footerHowText: "Declination, equation of time and hour angles are computed in the page with the standard solar equations. No server, no API, no key. Validated against the Aladhan API to the minute for Cairo, Makkah and London on the dates in the README.",
+    footerScope: "What this site does not do.", footerScopeText: "It gives no religious rulings: not on combining or shortening prayers, not on travel concessions, not on moon sighting. Ask a scholar or your mosque for those. Local authorities may add a small safety margin (temkin) to their published timetable.",
+    footerAgent: "Open agentic website.", footerAgentText: "The agent network is described in agent-manifest.json and mawaqit.network.json, and other agent websites can call it. Built to the Worldwide Agentic Web MVP Profile 0.3.",
     noTime: "not reached today",
     highLat: "At this latitude the sun does not reach this angle on this date, so the time is not defined here.",
     refused: "That did not work",
@@ -52,7 +58,13 @@ const TEXT = {
     standard: "الجمهور (شافعي، مالكي، حنبلي)", hanafi: "حنفي",
     today: "اليوم", locate: "استخدم موقعي", located: "أقرب مدينة إليك",
     estimate: "التاريخ الهجري حسابي تقريبي، وقد يختلف يومًا عن رؤية الهلال.",
-    noTime: "لا تصلها الشمس اليوم",
+    skip: "انتقل إلى المواقيت", navTimes: "المواقيت", navQibla: "القبلة", navWeek: "الأسبوع", navAsk: "اسأل", languageLabel: "التبديل بين العربية والإنجليزية", languageButton: "English",
+    compassTitle: "بوصلة توضح اتجاه القبلة", north: "ش", south: "ج", east: "ق", west: "غ", timesCaption: "مواقيت الصلاة للمدينة والتاريخ المحددين", weekCaption: "مواقيت الصلاة للأيام السبعة القادمة",
+    assistantHeading: "اسأل مواقيت", assistantLead: "اسأل بالعربي أو بالإنجليزية عن وقت أي صلاة في مدينة أخرى، أو في تاريخ تختاره، أو عن اتجاه القبلة، أو عن رحلة كاملة يومًا بيوم. يقرأ المساعد أرقام الصفحة ويمكنه تغيير المدينة والتاريخ المعروضين.", assistantLoading: "جارٍ الاتصال بالمساعد… إذا استمرت هذه الرسالة، تعذّر تحميل المساعد. يمكنك استخدام الصفحة مباشرةً.",
+    footerHow: "كيف تُحسب هذه المواقيت؟", footerHowText: "تُحسب زاوية ميل الشمس ومعادلة الزمن وزوايا الساعة في الصفحة باستخدام المعادلات الشمسية المعتمدة. لا خادم ولا واجهة برمجية ولا مفتاح. وقد جرت مطابقة النتائج مع واجهة البرمجة في موقع الأذان، بدقة تصل إلى الدقيقة، للقاهرة ومكة ولندن في التواريخ المذكورة في ملف التوثيق.",
+    footerScope: "ما الذي لا تقدمه هذه الصفحة؟", footerScopeText: "لا تصدر الصفحة أحكامًا شرعية بشأن الجمع أو القصر أو رخص السفر أو رؤية الهلال. اسأل عالمًا أو مسجدك في هذه المسائل. وقد تضيف الجهات المحلية هامشًا احتياطيًا صغيرًا إلى جدول المواقيت المنشور لديها.",
+    footerAgent: "موقع ويب وكيلي مفتوح.", footerAgentText: "شبكة الوكلاء موصوفة في ملفي بيان الوكلاء وتعريف شبكة مواقيت، ويمكن لمواقع الوكلاء الأخرى الاتصال بها. بُني الموقع وفق الملف التعريفي للويب الوكيلي العالمي، الإصدار 0.3.",
+    noTime: "لم يدخل وقته اليوم",
     highLat: "في هذا العرض لا تصل الشمس إلى هذه الزاوية في هذا التاريخ، فالوقت غير محدد هنا.",
     refused: "لم ينجح ذلك",
     heroLede: "مواقيت محسوبة من موضع الشمس فوق هذه المدينة، داخل متصفحك. غيّر المدينة أو التاريخ أو طريقة الحساب من الأسفل.",
@@ -500,12 +512,17 @@ function render() {
     root.lang = language;
     root.dir = language === "ar" ? "rtl" : "ltr";
   }
-
+  const languageButton = document.querySelector("#language-button");
+  if (languageButton) {
+    languageButton.setAttribute("aria-label", page.t("languageLabel"));
+    languageButton.textContent = page.t("languageButton");
+  }
+  const compassTitle = document.querySelector("#qibla-dial-title");
+  if (compassTitle) compassTitle.textContent = page.t("compassTitle");
   for (const node of document.querySelectorAll("[data-i18n]")) {
     const key = node.getAttribute("data-i18n");
     node.textContent = page.t(key);
   }
-
   const citySelect = document.querySelector("#city-select");
   if (citySelect) {
     const grouped = new Map();
@@ -564,7 +581,7 @@ function render() {
       row.className = `prayer-row prayer-${key}`;
       const name = document.createElement("th");
       name.scope = "row";
-      name.innerHTML = `<span class="prayer-en">${PRAYER_NAMES[key].en}</span><span class="prayer-ar">${PRAYER_NAMES[key].ar}</span>`;
+      name.textContent = language === "ar" ? PRAYER_NAMES[key].ar : PRAYER_NAMES[key].en;
       const value = document.createElement("td");
       const shown = language === "ar" ? computed.times[key] : computed.times12[key];
       value.textContent = shown || page.t("noTime");
@@ -582,7 +599,7 @@ function render() {
 
   const qibla = page.qibla({});
   setText("#qibla-degrees", `${qibla.bearingDegrees}°`);
-  setText("#qibla-note", `${page.t("fromNorth")} · ${qibla.distanceKm.toLocaleString(language === "ar" ? "ar-EG" : "en-GB")} km ${page.t("toKaaba")}`);
+  setText("#qibla-note", `${page.t("fromNorth")} · ${qibla.distanceKm.toLocaleString(language === "ar" ? "ar-EG" : "en-GB")} ${language === "ar" ? "كم" : "km"} ${page.t("toKaaba")}`);
   const needle = document.querySelector("#qibla-needle");
   if (needle) {
     needle.setAttribute("transform", `rotate(${qibla.bearingDegrees} 60 60)`);
@@ -597,11 +614,11 @@ function render() {
         const tr = document.createElement("tr");
         const day = document.createElement("th");
         day.scope = "row";
-        day.textContent = row.weekday;
+        day.textContent = language === "ar" ? row.weekday.replace(/\d+/g, (n) => new Intl.NumberFormat("ar-EG", {useGrouping:false}).format(Number(n))) : row.weekday;
         tr.append(day);
         for (const key of ["fajr", "dhuhr", "asr", "maghrib", "isha"]) {
           const cell = document.createElement("td");
-          cell.textContent = row.times[key] || "—";
+          cell.textContent = language === "ar" ? (row.times[key] || "—").replace(/\d+/g, (n) => new Intl.NumberFormat("ar-EG", {useGrouping:false}).format(Number(n))) : (row.times[key] || "—");
           tr.append(cell);
         }
         week.append(tr);
